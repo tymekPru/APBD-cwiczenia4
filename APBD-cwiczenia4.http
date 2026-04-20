@@ -1,0 +1,6 @@
+@APBD_cwiczenia4_HostAddress = http://localhost:5049
+
+GET {{APBD_cwiczenia4_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
