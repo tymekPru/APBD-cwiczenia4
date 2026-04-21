@@ -45,7 +45,7 @@ namespace APBD_cwiczenia4.Controllers
         {
             var room = new Room
             {
-                Id = _db.Rooms.Max(x => x.Id) + 1,
+                Id = _db.Rooms.Count != 0 ? _db.Rooms.Max(x => x.Id) + 1 : 1,
                 Name = createRoom.Name,
                 BuildingCode = createRoom.BuildingCode,
                 Floor = createRoom.Floor,

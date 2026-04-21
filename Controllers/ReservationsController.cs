@@ -58,7 +58,7 @@ namespace APBD_cwiczenia4.Controllers
 
             var reservation = new Reservation
             {
-                Id = _db.Reservations.Max(x => x.Id) + 1,
+                Id = _db.Reservations.Count != 0 ? _db.Reservations.Max(x => x.Id) + 1 : 1,
                 RoomId = createReservation.RoomId,
                 OrganizerName = createReservation.OrganizerName,
                 Topic = createReservation.Topic,
