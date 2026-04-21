@@ -51,7 +51,9 @@ namespace APBD_cwiczenia4.Controllers
                 .Any(x =>
                     (x.StartTime >= createReservation.StartTime && x.StartTime < createReservation.EndTime)
                     ||
-                    (x.EndTime > createReservation.StartTime && x.EndTime <= createReservation.EndTime)
+                    (x.EndTime >= createReservation.StartTime && x.EndTime <= createReservation.EndTime)
+                    ||
+                    (x.StartTime <= createReservation.StartTime && x.EndTime >= createReservation.EndTime)
                 );
             if (otherReservations)
                 return Conflict("There are other reservations colliding with provided start and end times.");
@@ -91,11 +93,13 @@ namespace APBD_cwiczenia4.Controllers
                 return BadRequest("The room with provided Id is not active!");
 
             var otherReservations = _db.Reservations
-                .Where(x => x.Date == updateReservation.Date && x.RoomId == updateReservation.RoomId)
+                .Where(x => x.Id != id && x.Date == updateReservation.Date && x.RoomId == updateReservation.RoomId)
                 .Any(x =>
-                    (x.StartTime >= updateReservation.StartTime && x.StartTime < updateReservation.EndTime)
+                    (x.StartTime >= updateReservation.StartTime && x.StartTime <= updateReservation.EndTime)
                     ||
-                    (x.EndTime > updateReservation.StartTime && x.EndTime <= updateReservation.EndTime)
+                    (x.EndTime >= updateReservation.StartTime && x.EndTime <= updateReservation.EndTime)
+                    ||
+                    (x.StartTime <= updateReservation.StartTime && x.EndTime >= updateReservation.EndTime)
                 );
             if (otherReservations)
                 return Conflict("There are other reservations colliding with provided start and end times.");
