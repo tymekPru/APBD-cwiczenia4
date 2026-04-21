@@ -93,7 +93,7 @@ namespace APBD_cwiczenia4.Controllers
                     }
                 );
             if (otherReservations)
-                return Conflict("There are other reservations for this room in future. Cannot delete.");
+                return Conflict("There are reservations for this room in future. Cannot delete.");
 
             _db.Rooms.Remove(room);
             return NoContent();

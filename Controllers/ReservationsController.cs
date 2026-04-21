@@ -42,7 +42,7 @@ namespace APBD_cwiczenia4.Controllers
 
             var room = _db.Rooms.FirstOrDefault(x => x.Id == createReservation.RoomId);
             if (room is null)
-                return BadRequest("No room with provided Id exists!");
+                return NotFound("No room with provided Id exists!");
             if (!room.IsActive)
                 return BadRequest("The room with provided Id is not active!");
 
